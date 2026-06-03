@@ -1,0 +1,8 @@
+[server]
+# Desactiva el watcher de archivos para evitar que Streamlit intente
+# inspeccionar los miles de módulos de transformers/torchvision
+fileWatcherType = "none"
+port = 8501
+
+[browser]
+gatherUsageStats = false

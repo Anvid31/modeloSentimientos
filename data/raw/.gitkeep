@@ -1,0 +1,3 @@
+Esta carpeta contiene los datos crudos (sin procesar).
+
+No versionar archivos de datos aquí; usar DVC o almacenamiento externo.

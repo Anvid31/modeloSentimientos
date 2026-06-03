@@ -1,0 +1,124 @@
+# ============================================================
+# .gitignore — Proyecto ML: Análisis de Sentimiento ES
+# ============================================================
+
+# ── Entorno Python ────────────────────────────────────────────
+.venv/
+venv/
+env/
+ENV/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+.Python
+pip-log.txt
+pip-delete-this-directory.txt
+
+# ── Distribución / Empaquetado ────────────────────────────────
+dist/
+build/
+*.egg-info/
+*.egg
+MANIFEST
+.eggs/
+
+# ── Datos (versionar con DVC, no con Git) ─────────────────────
+data/raw/*.csv
+data/raw/*.tsv
+data/raw/*.json
+data/raw/*.jsonl
+data/raw/*.parquet
+data/raw/*.pkl
+data/processed/*.csv
+data/processed/*.tsv
+data/processed/*.json
+data/processed/*.jsonl
+data/processed/*.parquet
+data/processed/*.pkl
+# Excepción: mantener .gitkeep
+!data/**/.gitkeep
+
+# ── Modelos y checkpoints ─────────────────────────────────────
+models/
+!models/.gitkeep
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.ckpt
+*.h5
+*.onnx
+
+# ── Caché HuggingFace / Torch ─────────────────────────────────
+.cache/
+*.cache
+huggingface_cache/
+transformers_cache/
+
+# ── Notebooks: outputs y checkpoints ─────────────────────────
+.ipynb_checkpoints/
+*/.ipynb_checkpoints
+# Descomenta para ignorar completamente todos los notebooks con outputs:
+# notebooks/**/*.ipynb
+
+# ── Logs y experimentos ───────────────────────────────────────
+logs/
+runs/
+wandb/
+mlruns/
+*.log
+tensorboard/
+
+# ── Tests y cobertura ─────────────────────────────────────────
+.pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
+.tox/
+
+# ── Herramientas de calidad ───────────────────────────────────
+.mypy_cache/
+.ruff_cache/
+.flake8
+
+# ── IDEs ──────────────────────────────────────────────────────
+.vscode/
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.swp
+*.swo
+*~
+
+# ── Sistema Operativo ─────────────────────────────────────────
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# ── Archivos temporales ───────────────────────────────────────
+tmp/
+temp/
+*.tmp
+*.bak
+*.orig
+
+# ── Secretos y credenciales ───────────────────────────────────
+*.pem
+*.key
+secrets/
+credentials/
+
+
+AGENTS.md
+GLOSARiO.html
+GLOSARiO.md

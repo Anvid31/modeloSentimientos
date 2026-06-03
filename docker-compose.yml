@@ -1,0 +1,73 @@
+# ============================================================
+# docker-compose.yml — Análisis de Sentimiento ES
+#
+# Servicios:
+#   api       → FastAPI  en http://localhost:8000
+#   streamlit → Dashboard en http://localhost:8501
+#
+# Uso:
+#   docker compose up --build          # levantar todo
+#   docker compose up api              # solo la API
+#   docker compose up streamlit        # solo el dashboard
+#   docker compose down -v             # bajar y borrar volúmenes
+# ============================================================
+
+services:
+  # ── FastAPI ─────────────────────────────────────────────────────────────────
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: sentimientos-es:latest
+    container_name: sentimientos-api
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    environment:
+      - DEVICE=cpu
+      - HF_HOME=/app/.cache/huggingface
+    volumes:
+      - hf_cache:/app/.cache/huggingface
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 40s
+      timeout: 15s
+      retries: 5
+      start_period: 120s
+    restart: unless-stopped
+
+  # ── Streamlit ────────────────────────────────────────────────────────────────
+  streamlit:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: sentimientos-es:latest
+    container_name: sentimientos-ui
+    command:
+      - streamlit
+      - run
+      - app/streamlit_app.py
+      - --server.port=8501
+      - --server.address=0.0.0.0
+      - --server.headless=true
+    ports:
+      - "8501:8501"
+    env_file:
+      - .env
+    environment:
+      - DEVICE=cpu
+      - HF_HOME=/app/.cache/huggingface
+    volumes:
+      - hf_cache:/app/.cache/huggingface
+    depends_on:
+      api:
+        condition: service_healthy
+    restart: unless-stopped
+
+# ── Volúmenes ────────────────────────────────────────────────────────────────
+volumes:
+  hf_cache:
+    name: sentimientos-hf-cache
+    # Persiste el modelo descargado de HuggingFace entre reinicios del contenedor.
+    # Evita re-descargar ~500 MB cada vez que se reconstruye la imagen.

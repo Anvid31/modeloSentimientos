@@ -1,0 +1,35 @@
+# ── Entornos virtuales y caché ────────────────────────────────
+.venv/
+.cache/
+__pycache__/
+**/__pycache__/
+**/*.pyc
+**/*.pyo
+**/*.pyd
+.pytest_cache/
+
+# ── Git ───────────────────────────────────────────────────────
+.git/
+.gitignore
+
+# ── Secretos y configuración local ───────────────────────────
+.env
+# .env.example sí se incluye (no contiene secretos reales)
+
+# ── Notebooks y análisis (no necesarios en el servicio) ──────
+notebooks/
+*.ipynb
+
+# ── Tests (no necesarios en la imagen de producción) ─────────
+tests/
+
+# ── Datos y modelos locales ───────────────────────────────────
+data/
+models/
+
+# ── Scripts de setup de desarrollo ───────────────────────────
+setup.sh
+run.sh
+
+# ── Streamlit config (se monta en tiempo de ejecución si hace falta) ─
+.streamlit/
