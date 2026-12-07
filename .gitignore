@@ -44,8 +44,8 @@ data/processed/*.pkl
 !data/**/.gitkeep
 
 # ── Modelos y checkpoints ─────────────────────────────────────
-models/
-!models/.gitkeep
+/models/
+!/models/.gitkeep
 *.pt
 *.pth
 *.bin
